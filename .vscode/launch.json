@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Campus Parking Management",
+            "request": "launch",
+            "mainClass": "campusparking.Main",
+            "classPaths": ["${workspaceFolder}/out"],
+            "preLaunchTask": "Build Campus Parking",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

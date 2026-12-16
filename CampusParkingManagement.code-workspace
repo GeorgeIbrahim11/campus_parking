@@ -1,0 +1,13 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "java.debug.settings.console": "integratedTerminal",
+        "code-runner.runInTerminal": true,
+        "code-runner.ignoreSelection": true
+    }
+}
