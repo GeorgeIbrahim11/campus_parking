@@ -1,16 +1,25 @@
 package campusparking.reservation;
 
-public class CompletedReservationState implements ReservationState {
-    @Override
-    public void cancel(Reservation reservation) {
-        throw new IllegalStateException("A completed reservation cannot be cancelled.");
-    }
+/**
+ * Represents a completed reservation.
+ * Further cancellation or completion operations are rejected.
+ */
+public class CompletedReservationState implements ReservationState{
 
-    @Override
-    public void complete(Reservation reservation) {
-        throw new IllegalStateException("A completed reservation cannot be completed again.");
-    }
+	@Override
+	public void cancel(Reservation reservation) {
+		throw new IllegalStateException("Can't cancel reservation, Reservation is already completed!");
+	}
 
-    @Override
-    public String getStatus() { return "COMPLETED"; }
+	@Override
+	public void complete(Reservation reservation) {
+	    throw new IllegalStateException("Reservation Is Already Completed!");
+	}
+
+	@Override
+	public String getStatus() {
+        return  "COMPLETED";
+	}
+
+
 }

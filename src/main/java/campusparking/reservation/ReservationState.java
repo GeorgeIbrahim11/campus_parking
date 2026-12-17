@@ -1,8 +1,15 @@
 package campusparking.reservation;
 
-/** State interface: each reservation state defines allowed operations. */
+/**
+ * Defines the operations whose behavior depends on
+ * the current state of a reservation.
+ */
 public interface ReservationState {
+
     void cancel(Reservation reservation);
+
     void complete(Reservation reservation);
+
     String getStatus();
+
 }
