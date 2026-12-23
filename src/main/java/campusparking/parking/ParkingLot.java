@@ -25,14 +25,14 @@ public class ParkingLot implements ParkingComponent {
         if (!(component instanceof ParkingZone)) {
             throw new IllegalArgumentException("A parking lot can contain zones only.");
         }
-        if (children.contains(component)) {
+        if (children.contains(component)) { //calling the same zone twice throw and exception
             throw new IllegalArgumentException("Zone is already in this lot.");
         }
 
         children.add(component);
     }
 
-    public void remove(ParkingComponent component) {
+    public void remove(ParkingComponent component) { //can't removed unfound zone
         if (!children.remove(component)) {
             throw new IllegalArgumentException("Zone was not found in this lot.");
         }
@@ -40,7 +40,7 @@ public class ParkingLot implements ParkingComponent {
 
     @Override
     public List<ParkingComponent> getChildren() {
-        // Callers can read the zones. Changes go through add and remove.
+        // Callers can read the zones. Changes go through add and remove.   
         return Collections.unmodifiableList(children);
     }
 
