@@ -22,19 +22,29 @@ public class Driver {
 
     public void addVehicle(Vehicle vehicle) {
         Objects.requireNonNull(vehicle, "Vehicle is required.");
-        boolean duplicate = vehicles.stream().anyMatch(v ->
-                v.getPlateNumber().equalsIgnoreCase(vehicle.getPlateNumber()));
-        if (duplicate) {
-            throw new IllegalArgumentException("This vehicle is already registered to the driver.");
+
+        for (Vehicle v : vehicles) {
+            if (v.getPlateNumber().equalsIgnoreCase(vehicle.getPlateNumber())) {
+                throw new IllegalArgumentException(
+                        "This vehicle is already registered to the driver."
+                );
+            }
         }
+
         vehicles.add(vehicle);
     }
 
     public boolean ownsVehicle(Vehicle vehicle) {
-        return vehicles.stream().anyMatch(v ->
-                v.getPlateNumber().equalsIgnoreCase(vehicle.getPlateNumber()));
+        for (Vehicle v : vehicles) {
+            if (v.getPlateNumber().equalsIgnoreCase(vehicle.getPlateNumber())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
+    //GETTERS
     public String getDriverId() { return driverId; }
     public String getName() { return name; }
     public DriverCategory getCategory() { return category; }

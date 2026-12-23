@@ -17,8 +17,16 @@ public class VisitorFeeStrategy implements FeeStrategy {
     @Override
     public BigDecimal calculateFee(LocalDateTime start, LocalDateTime end) {
         long minutes = Duration.between(start, end).toMinutes();
-        if (minutes <= 0) throw new IllegalArgumentException("End time must be after start time.");
+
+        if (minutes <= 0) {
+            throw new IllegalArgumentException(
+                    "End time must be after start time."
+            );
+        }
+
         long hours = Math.max(1, (minutes + 59) / 60);
-        return hourlyRate.multiply(BigDecimal.valueOf(hours)).setScale(2, RoundingMode.HALF_UP);
+
+        return hourlyRate.multiply(BigDecimal.valueOf(hours))
+                .setScale(2, RoundingMode.HALF_UP);
     }
 }

@@ -34,14 +34,19 @@ public class DriverRegistry {
 
     public Vehicle findVehicle(String driverId, String plate) {
         Driver driver = findDriver(driverId);
-        return driver.getVehicles().stream()
-                .filter(v -> v.getPlateNumber().equalsIgnoreCase(plate))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Vehicle " + plate + " is not registered to driver " + driverId));
+
+        for (Vehicle v : driver.getVehicles()) {
+            if (v.getPlateNumber().equalsIgnoreCase(plate)) {
+                return v;
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Vehicle " + plate + " is not registered to driver " + driverId
+        );
     }
 
     public List<Driver> getAllDrivers() {
-        return Collections.unmodifiableList(new ArrayList<>(drivers.values()));
+        return List.copyOf(drivers.values());
     }
 }
